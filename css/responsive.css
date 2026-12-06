@@ -1,0 +1,81 @@
+/* Layout changes for tablets and phones. The phone layout is the one I designed first. */
+
+.bottom-nav { display: none; }
+
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .cal-layout, .split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 960px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { display: none; }
+  .main-col { margin-left: 0; }
+  .topbar { justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 18px 10px; }
+  .brand-mobile { display: flex; padding: 0; }
+  .top-add { display: none; }
+  .view { padding: 6px 18px calc(110px + env(safe-area-inset-bottom)); }
+
+  .bottom-nav {
+    position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+  }
+  .bn-link { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none; color: var(--text-2); font-size: 11.5px; font-weight: 600; min-height: 48px; }
+  .bn-link:hover { text-decoration: none; }
+  .bn-link.active { color: var(--accent-soft); }
+  [data-theme="light"] .bn-link.active { color: var(--green); }
+  .bn-add { justify-self: center; display: grid; place-items: center; width: 54px; height: 54px; margin-top: -26px; border: 4px solid var(--bg); border-radius: 50%; background: var(--accent); color: var(--accent-text); box-shadow: var(--shadow); }
+  #toast-root { left: 16px; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); align-items: stretch; }
+  .toast { max-width: none; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  h1 { font-size: 26px; }
+  .hero-title { font-size: 30px; }
+  .daily-amount { font-size: 44px; }
+  .hero-main, .daily { padding: 22px; }
+  .card { padding: 18px; border-radius: 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .stat-grid-3 { grid-template-columns: 1fr; }
+  .stat-grid { gap: 12px; }
+  .stat { padding: 16px; }
+  .stat-value { font-size: 22px; }
+  .stat-icon { display: none; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .field-row > .field { margin-bottom: 16px; }
+  .field-row > .field:last-child { margin-bottom: 0; }
+  .page-head { align-items: flex-start; }
+  .page-actions { width: 100%; }
+  .page-actions .btn { flex: 1; }
+
+  /* Expense rows stack: the name and amount share the first line, tags and actions sit below. */
+  .exp-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .exp-main { grid-column: 1; grid-row: 1; }
+  .exp-row > .tx-amount { grid-column: 2; grid-row: 1; align-self: start; }
+  .exp-side { grid-column: 1; grid-row: 2; }
+  .row-actions { grid-column: 2; grid-row: 2; justify-self: end; }
+
+  .modal-backdrop { align-items: end; padding: 0; }
+  .modal { max-width: none; border-radius: 24px 24px 0 0; max-height: 92vh; transform: translateY(40px); padding-bottom: env(safe-area-inset-bottom); }
+  .modal-head, .modal-intro, .modal-body, .modal-foot { padding-left: 18px; padding-right: 18px; }
+  .modal-foot .btn { flex: 1; }
+  .more-list { grid-template-columns: repeat(3, 1fr); }
+  .donut-wrap { justify-content: center; }
+  .cal-grid { gap: 4px; }
+  .cal-cell { min-height: 58px; padding: 6px 4px; align-items: center; }
+  .cal-amt { display: none; }
+  .tabs { width: 100%; }
+  .filters .select, .filters .input { flex: 1 1 100%; }
+  .budget-nums { grid-template-columns: repeat(3, 1fr); }
+  .danger-zone { flex-direction: column; align-items: stretch; }
+  .data-actions .btn { flex: 1 1 100%; }
+}
+
+@media (max-width: 380px) {
+  .view { padding-left: 14px; padding-right: 14px; }
+  .stat-grid { grid-template-columns: 1fr; }
+  .month-label { min-width: 110px; }
+}

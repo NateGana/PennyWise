@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F0">
+  <meta name="description" content="PennyWise: a student budget planner for allowance, expenses, savings and school costs.">
+  <title>PennyWise · Student Budget Planner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <!-- Fonts are optional; if they can't load, the fallbacks in style.css take over. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <noscript><p style="padding:24px;font-family:sans-serif">PennyWise needs JavaScript turned on to run.</p></noscript>
+
+  <div id="splash" class="splash" aria-hidden="true">
+    <img src="assets/icons/logo.svg" width="64" height="64" alt="">
+    <p>PennyWise</p>
+  </div>
+
+  <div id="app" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard">
+        <img src="assets/icons/logo.svg" width="42" height="42" alt="">
+        <span class="brand-text"><strong>PennyWise</strong><small>Your Money, Your Goals, Your Future.</small></span>
+      </a>
+      <nav id="sidebar-nav" class="side-nav" aria-label="Main"></nav>
+      <p class="privacy-note" id="privacy-note"></p>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <a class="brand brand-mobile" href="#/dashboard">
+          <img src="assets/icons/logo.svg" width="34" height="34" alt="">
+          <strong>PennyWise</strong>
+        </a>
+        <div class="topbar-actions">
+          <button class="btn btn-soft top-add" id="top-add-allowance">Add allowance</button>
+          <button class="btn btn-primary top-add" id="top-add-expense">Add expense</button>
+          <button class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Quick navigation"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/transactions.js"></script>
+  <script src="js/allowance.js"></script>
+  <script src="js/budget.js"></script>
+  <script src="js/savings.js"></script>
+  <script src="js/midwifery.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
