@@ -76,14 +76,6 @@ PennyWise/
 └── README.md
 ```
 
-## Data and privacy
-
-Everything is saved in the browser's `localStorage` on this device. There is no server and no cloud copy.
-`localStorage` is **not encrypted**, so avoid using PennyWise on a shared computer. Never enter bank
-passwords or card numbers. Clearing browser data erases your records, so use
-**Settings → Export all data** now and then to keep a backup file.
-
-## Notes
 
 - Charts are small hand-written SVG charts (no Chart.js), and icons are inline SVG, so the app has no
   required downloads and works offline. Only the optional Google Fonts link needs internet; without it the
